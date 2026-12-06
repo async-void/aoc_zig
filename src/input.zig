@@ -9,6 +9,7 @@ pub fn getInput(init: std.process.Init, year: u16, day: u8) ![]u8 {
     const session = std.mem.trim(u8, session_raw, " \t\r\n");
 
     var url_buf: [64]u8 = undefined;
+    var path_buf: [64]u8 = undefined;
     const url = try std.fmt.bufPrint(&url_buf, "https://adventofcode.com/{d}/day/{d}/input", .{ year, day });
 
     var cookie_buf: [256]u8 = undefined;
@@ -36,8 +37,8 @@ pub fn getInput(init: std.process.Init, year: u16, day: u8) ![]u8 {
     }
 
     const input = body.written();
-    
-    try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = "src\\day01\\day01.txt", .data = input });
+    const path = try std.fmt.bufPrint(&path_buf, "src/day{d:0>2}/day{d:0>2}.txt", .{ day, day },);
+    try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = path, .data = input });
     return try gpa.dupe(u8, body.written());
     
 }

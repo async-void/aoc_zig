@@ -13,10 +13,10 @@ pub fn main(init: std.process.Init) !void {
         try input.getInput(init, 2026, 2);
     defer gpa.free(data);
 
-   // const answer = try day.solvePart1(gpa, data);
-    //std.debug.print("Answer: {d}\n", .{answer});
+    const answer = try day.solvePart1(data);
+    std.debug.print("Answer: {d}\n", .{answer});
 
-    //const answer2 = try day.solvePart2(gpa, data);
+    //const answer2 = try day.solvePart2(data);
     //std.debug.print("Answer2: {d}\n", .{answer2});
 }
 
