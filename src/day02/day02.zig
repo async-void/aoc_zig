@@ -14,9 +14,36 @@ pub fn solvePart1(data: []const u8) !u32 {
     return total;
 }
 
-pub fn solvePart2(input: []const u8) u64 {
-    _ = input;
-    @panic("Part 2 not implemented yet");
+pub fn solvePart2(data: []const u8) !u32 {
+    var counts = std.mem.zeroes([6]u32);
+    var remaining: u32 = 0;
+    for (data) |ch| {
+        const idx = colorIndex(ch) orelse continue;
+        counts[idx] += 1;
+        remaining += 1;
+    }
+
+    var pos: u8 = 0;
+    var total: u32 = 0;
+    while (remaining > 0) {
+        var best_d: u8 = 0;
+        var best_c: u8 = 0;
+        var c: u8 = 0;
+        while (c < 6) : (c += 1) {
+            if (counts[c] == 0) continue;
+            var d: u8 = (c + 6 - pos) % 6;
+            if (d == 0) d = 6;
+            if (d > best_d) {
+                best_d = d;
+                best_c = c;
+            }
+        }
+        counts[best_c] -= 1;
+        remaining -= 1;
+        total += best_d;
+        pos = best_c;
+    }
+    return total;
 }
 
 fn colorIndex(c: u8) ?u8 {

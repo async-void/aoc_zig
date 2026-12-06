@@ -16,8 +16,8 @@ pub fn main(init: std.process.Init) !void {
     const answer = try day.solvePart1(data);
     std.debug.print("Answer: {d}\n", .{answer});
 
-    //const answer2 = try day.solvePart2(data);
-    //std.debug.print("Answer2: {d}\n", .{answer2});
+    const answer2 = try day.solvePart2(data);
+    std.debug.print("Answer2: {d}\n", .{answer2});
 }
 
 fn readFile(io: std.Io, gpa: std.mem.Allocator, path: []const u8) ![]u8 {
