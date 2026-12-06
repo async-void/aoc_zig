@@ -140,6 +140,32 @@ pub fn build(b: *std.Build) void {
     test_step.dependOn(&run_mod_tests.step);
     test_step.dependOn(&run_exe_tests.step);
 
+    const input_mod = b.createModule(.{
+        .root_source_file = b.path("src/input.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+
+    inline for (.{"day01", "day02"}) |name| {
+        const day_exe = b.addExecutable(.{
+            .name = name,
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("src/" ++ name ++ "/main.zig"),
+                .target = target,
+                .optimize = optimize,
+                .imports = &.{
+                    .{ .name = "input", .module = input_mod },
+                },
+            }),
+        });
+        b.installArtifact(day_exe);
+
+        const day_run = b.addRunArtifact(day_exe);
+        day_run.step.dependOn(b.getInstallStep());
+        const day_step = b.step("run-" ++ name, "Run " ++ name);
+        day_step.dependOn(&day_run.step);
+    }
+
     // Just like flags, top level steps are also listed in the `--help` menu.
     //
     // The Zig build system is entirely implemented in userland, which means
