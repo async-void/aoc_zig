@@ -146,7 +146,13 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
-    inline for (.{"day01", "day02"}) |name| {
+    const utils_mod = b.createModule(.{
+        .root_source_file = b.path("src/utils.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+
+    inline for (.{ "day01", "day02", "day03" }) |name| {
         const day_exe = b.addExecutable(.{
             .name = name,
             .root_module = b.createModule(.{
@@ -155,6 +161,7 @@ pub fn build(b: *std.Build) void {
                 .optimize = optimize,
                 .imports = &.{
                     .{ .name = "input", .module = input_mod },
+                    .{ .name = "utils", .module = utils_mod },
                 },
             }),
         });
