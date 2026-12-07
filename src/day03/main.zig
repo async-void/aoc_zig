@@ -15,8 +15,8 @@ pub fn main(init: std.process.Init) !void {
     defer gpa.free(data);
 
     const answer = try day.solvePart1(init, data);
-    std.debug.print("Answer: {d}\n", .{answer});
+    std.debug.print("Answer Part One: {d}\n", .{answer});
 
     const answer2 = try day.solvePart2(init, data);
-    std.debug.print("Answer2: {d}\n", .{answer2});
+    std.debug.print("Answer Part Two: {d}\n", .{answer2});
 }
