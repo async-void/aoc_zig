@@ -14,9 +14,14 @@ pub fn main(init: std.process.Init) !void {
         try input.getInput(init, 2026, 5);
     defer gpa.free(data);
 
+     const t1 = std.Io.Timestamp.now(io, .awake);
     const answer1 = try day.solvePart1(init, data);
-    std.debug.print("Answer Part One: {d}\n", .{answer1});
+    const e1 = t1.untilNow(io, .awake);
 
+    const t2 = std.Io.Timestamp.now(io, .awake);
     const answer2 = try day.solvePart2(init, data);
-    std.debug.print("Answer Part Two: {d}\n", .{answer2});
+    const e2 = t2.untilNow(io, .awake);
+
+    std.debug.print("Part 1: {d} ({d} us)\n", .{ answer1, @divTrunc(e1.nanoseconds, 1000) });
+    std.debug.print("Part 2: {d} ({d} us)\n", .{ answer2, @divTrunc(e2.nanoseconds, 1000) });
 }
