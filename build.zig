@@ -152,7 +152,7 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
-    inline for (.{ "day01", "day02", "day03", "day04", "day05", "day06" }) |name| {
+    inline for (.{ "day01", "day02", "day03", "day04", "day05", "day06", "day07" }) |name| {
         const day_exe = b.addExecutable(.{
             .name = name,
             .root_module = b.createModule(.{
